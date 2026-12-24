@@ -1,5 +1,9 @@
 # Yii Console Change Log
 
+## 2.4.4 under development
+
+- no changes in this release.
+
 ## 2.4.3 December 24, 2026
 
 - Chg #247: Replace Psalm with PHPStan (@vjik)
