@@ -158,7 +158,7 @@ final class CommandLoader implements CommandLoaderInterface
      */
     private function getCommandDescription(string $commandClass): ?string
     {
-        // @phpstan-ignore function.alreadyNarrowedType (method is declared in PHPStan stub for Symfony < 8 compatibility)
+        // @phpstan-ignore function.alreadyNarrowedType (method exists in Symfony Console < 8)
         $this->symfonyConsoleVersionLess8 ??= method_exists(Command::class, 'getDefaultDescription');
 
         if ($this->symfonyConsoleVersionLess8) {
@@ -166,6 +166,7 @@ final class CommandLoader implements CommandLoaderInterface
              * @see https://github.com/yiisoft/yii-console/issues/229
              * @var string|null
              */
+            // @phpstan-ignore staticMethod.notFound (Command::getDefaultDescription() was removed in Symfony 8; the branch is guarded by method_exists())
             return $commandClass::getDefaultDescription();
         }
 
