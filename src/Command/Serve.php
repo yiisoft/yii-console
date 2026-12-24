@@ -43,7 +43,7 @@ final class Serve extends Command
     private int $defaultWorkers;
 
     /**
-     * @psalm-param array{
+     * @param array{
      *     address?:non-empty-string,
      *     port?:non-empty-string,
      *     docroot?:string,
@@ -109,6 +109,7 @@ final class Serve extends Command
 
         /** @var string $router */
         $router = $input->getOption('router');
+        // @phpstan-ignore cast.int (InputInterface::getOption() returns mixed)
         $workers = (int) $input->getOption('workers');
 
         /** @var string $port */

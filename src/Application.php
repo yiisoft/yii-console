@@ -29,6 +29,7 @@ final class Application extends \Symfony\Component\Console\Application
         parent::__construct($name, $version);
     }
 
+    // @phpstan-ignore method.parentMethodFinalByPhpDoc (TODO: refactor to use getDispatcher() after raising the minimum Symfony Console version to 8)
     public function setDispatcher(EventDispatcherInterface $dispatcher): void
     {
         $this->dispatcher = $dispatcher;

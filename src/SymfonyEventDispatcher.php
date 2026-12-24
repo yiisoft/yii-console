@@ -14,15 +14,15 @@ final class SymfonyEventDispatcher implements EventDispatcherInterface
     /**
      * Dispatches an event to all registered listeners.
      *
-     * @psalm-template T as object
+     * @template T of object
      *
-     * @psalm-param T $event
+     * @param T $event
      *
-     * @psalm-return T
+     * @return T
      */
     public function dispatch(object $event, ?string $eventName = null): object
     {
-        /** @psalm-var T */
+        /** @var T */
         return $this->dispatcher->dispatch($event);
     }
 }
