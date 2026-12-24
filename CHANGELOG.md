@@ -1,11 +1,11 @@
 # Yii Console Change Log
 
-## 2.4.3 under development
+## 2.4.3 December 24, 2026
 
-- Enh #248: Add PHP 8.6 support (@vjik)
 - Chg #247: Replace Psalm with PHPStan (@vjik)
-- Enh #238: Explicitly import functions and constants in "use" section (@vjik)
 - Enh #217: Linkify address in serve output (@klsoft-web)
+- Enh #238: Explicitly import functions and constants in "use" section (@vjik)
+- Enh #248: Add PHP 8.6 support (@vjik)
 - Bug #212: Remove warning on run serve with one worker (@klsoft-web)
 
 ## 2.4.2 December 20, 2025
