@@ -31,6 +31,7 @@ final class Game extends Command
         $question = new Question('Please enter a number between 0 and 100: ');
 
         while (true) {
+            // @phpstan-ignore cast.int (QuestionHelper::ask() returns mixed)
             $answer = (int) $helper->ask($input, $output, $question);
 
             if ($answer === $number) {

@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Symfony\Component\Console\Command;
+
+/**
+ * @method static string|null getDefaultDescription()
+ */
+class Command
+{
+}

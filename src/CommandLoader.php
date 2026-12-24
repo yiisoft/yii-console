@@ -20,7 +20,7 @@ use function sprintf;
 final class CommandLoader implements CommandLoaderInterface
 {
     /**
-     * @psalm-var array<string, array{
+     * @var array<string, array{
      *     name: non-empty-string,
      *     aliases: non-empty-string[],
      *     class: class-string<Command>,
@@ -37,9 +37,7 @@ final class CommandLoader implements CommandLoaderInterface
     private ?bool $symfonyConsoleVersionLess8 = null;
 
     /**
-     * @param array $commandMap An array with command names as keys and service ids as values.
-     *
-     * @psalm-param array<string, class-string<Command>> $commandMap
+     * @param array<string, class-string<Command>> $commandMap An array with command names as keys and service ids as values.
      */
     public function __construct(private ContainerInterface $container, array $commandMap)
     {
@@ -102,7 +100,7 @@ final class CommandLoader implements CommandLoaderInterface
     }
 
     /**
-     * @psalm-param array<string, class-string<Command>> $commandMap
+     * @param array<string, class-string<Command>> $commandMap
      */
     private function setCommandMap(array $commandMap): void
     {
@@ -139,9 +137,9 @@ final class CommandLoader implements CommandLoaderInterface
     }
 
     /**
-     * @psalm-param list<string> $aliases
+     * @param list<string> $aliases
      *
-     * @psalm-assert non-empty-list<non-empty-string> $aliases
+     * @phpstan-assert non-empty-list<non-empty-string> $aliases
      */
     private function validateAliases(array $aliases): void
     {
@@ -156,16 +154,16 @@ final class CommandLoader implements CommandLoaderInterface
     }
 
     /**
-     * @psalm-param class-string<Command> $commandClass
+     * @param class-string<Command> $commandClass
      */
     private function getCommandDescription(string $commandClass): ?string
     {
+        // @phpstan-ignore function.alreadyNarrowedType (method is declared in PHPStan stub for Symfony < 8 compatibility)
         $this->symfonyConsoleVersionLess8 ??= method_exists(Command::class, 'getDefaultDescription');
 
         if ($this->symfonyConsoleVersionLess8) {
             /**
              * @see https://github.com/yiisoft/yii-console/issues/229
-             * @psalm-suppress DeprecatedMethod, UndefinedMethod
              * @var string|null
              */
             return $commandClass::getDefaultDescription();

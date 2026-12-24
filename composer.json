@@ -38,6 +38,7 @@
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8.3",
         "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^9.6.22",
         "rector/rector": "^2.6.7",
         "shipmonk/composer-dependency-analyser": "^1.8",
@@ -83,6 +84,7 @@
     "scripts": {
         "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
+        "phpstan": "phpstan",
         "rector": "rector",
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch"
