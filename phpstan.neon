@@ -4,6 +4,6 @@ parameters:
         - src
     phpVersion:
         min: 80000 # PHP 8.0
-        max: 80599 # PHP 8.5, including all patch releases
+        max: 80699 # PHP 8.6, including all patch releases
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: false

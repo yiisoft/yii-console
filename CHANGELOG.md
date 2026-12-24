@@ -2,6 +2,7 @@
 
 ## 2.4.3 under development
 
+- Enh #248: Add PHP 8.6 support (@vjik)
 - Chg #247: Replace Psalm with PHPStan (@vjik)
 - Enh #238: Explicitly import functions and constants in "use" section (@vjik)
 - Enh #217: Linkify address in serve output (@klsoft-web)
